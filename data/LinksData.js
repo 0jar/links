@@ -111,7 +111,7 @@ const webLinks = [
     title: "My website",
     url: "/w",
     type: "other",
-    icon: "/avatar.svg",
+    icon: "/avatar.png",
     noInvert: true,
   },
 ];
