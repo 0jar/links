@@ -1,33 +1,23 @@
-// Weblinks Page Sections
-// date: 13 May, 2026
-
 import Image from "next/image";
-import styled from "styled-components";
-import { Container } from "./ReusableStyles";
-import {
-  NewUp,
-  OvalIcon,
-} from "./icons";
+import { NewUp } from "./icons";
 import allLinks from "../data/LinksData";
 import bioData from "../data/BioData";
 
-const Links = () => {
-  // all user info from bioData
+const SECTIONS = ["web", "tools for friends", "social", "other"];
+
+export default function WebLinks() {
   const {
-    name, url, username, avatar: avatarImg, description, descShow, subdesc,
-    subdescShow, footerText, author, authorURL, newProduct, newProductUrl
-  } = bioData[0];
-  const avatarShape = `oval-clipped`;
+    name,
+    url,
+    username,
+    avatar,
+    description,
+    subdesc,
+    footerText,
+    author,
+    authorURL,
+  } = bioData;
 
-  // Description and subdescription goes here
-  const descriptionText = descShow
-    ? description
-    : `Write your own fall back text if description not in BioData.js or remove me/leave blank`;
-  const subdescText = subdescShow
-    ? subdesc
-    : `Write your own if you want or just remove me/leave blank`;
-
-  // Collect all links filter by type
   const linksByType = allLinks.reduce((acc, link) => {
     if (link.on !== false) {
       if (!acc[link.type]) acc[link.type] = [];
@@ -36,477 +26,108 @@ const Links = () => {
     return acc;
   }, {});
 
-  const top = linksByType["top"] || [];
-  const web = linksByType["web"] || [];
-  const friends = linksByType["tools for friends"] || [];
-  const social = linksByType["social"] || [];
-  const others = linksByType["other"] || [];
-
-  const generateLinks = (links) => {
-    return links.map((i) => (
-      <a href={i.url} key={i.title} target="_blank" rel="noreferrer">
-        <LinkBox>
-          <LinkTitle>
-            <Image
-              width={20}
-              height={20}
-              src={i.icon}
-              alt=""
-              style={{ height: "auto", filter: i.noInvert ? "none" : "var(--img)" }}
-            />{" "}
-            {i.title}
-          </LinkTitle>{" "}
-          <NewUp />
-        </LinkBox>
-      </a>
-    ));
-  };
+  const topLinks = linksByType.top || [];
 
   return (
-    <LinkWrapper>
-      <LinkContainer>
-        <TopPart>
-          <LinkHeader>
-            <Avatar>
-              <AvatarWrap>
-                <OvalIcon />
-                <div className={`${avatarShape} avatar-border`}></div>
-                <div className={`${avatarShape} avatar-fill`}></div>
-                <Image
-                  src={avatarImg}
-                  alt="My avatar"
-                  height={90}
-                  width={90}
-                  className={avatarShape}
-                  fetchPriority="high"
-                />
-              </AvatarWrap>
-            </Avatar>
-            <Title>
-              {/* Using titleimg flag to use image as title or text */}
-              {/*
-                {titleImg ? (
-                  <img src={titleImage} className="handle" />
-                ) : (
-                  <h1>{name}</h1>
-                )} */}
-              <h1>{name}</h1>
-              {/* If you remove username from data, it will not appear */}
-              <h2></h2>
-              {/* Only adding because PageSpeed Insights won't stop complaining about incorrect order, like nO PLEASE, I intend it to be like this */}
-              {username && (
-                <h3>
-                  <a href={`${url}`}>{username}</a>
-                </h3>
-              )}
-            </Title>
-          </LinkHeader>
+    <div className="page-container">
+      <div>
+        <header className="profile-header">
+          <div className="avatar-wrap">
+            <Image
+              src={avatar}
+              alt={`${name}'s avatar`}
+              width={90}
+              height={90}
+              className="avatar-img"
+              fetchPriority="high"
+            />
+          </div>
+          <h1 className="profile-name">{name}</h1>
+          {username && (
+            <p className="profile-username">
+              <a href={url}>{username}</a>
+            </p>
+          )}
+        </header>
 
-          {/* Bio Section */}
-          <LinkBio>
-            {description && <h3>{descriptionText} </h3>}
-            {subdesc && <h4>{subdescText}</h4>}
-          </LinkBio>
-          {/* End Bio Section */}
+        {(description || subdesc) && (
+          <div className="profile-bio">
+            {description && <p className="bio-desc">{description}</p>}
+            {subdesc && <p className="bio-subdesc">{subdesc}</p>}
+          </div>
+        )}
 
-          {/* Weblinks started */}
-          <WebLinkWrap>
-            {/* Social Icon */}
-            {top.length > 0 && (
-              <LinkSection className="top">
-                <div className="iconsonly">
-                  {/* Thanks StackOverflow for the auto height suggestion lol */}
-                  {top.map((i) => (
-                    <a href={i.url} key={i.title} target="_blank" rel="noreferrer">
-                      <LinkBox className="socialIcon">
-                        <Image
-                          width={26}
-                          height={26}
-                          src={i.icon}
-                          alt={i.title}
-                          style={{
-                            height: "auto",
-                            filter: i.noInvert ? "none" : "var(--img)",
-                          }}
-                        />
-                      </LinkBox>
-                    </a>
-                  ))}
-                </div>
-              </LinkSection>
-            )}
-            {/* Social Icon */}
-
-            {/* Web Section */}
-            {web.length > 0 && (
-              <LinkSection>
-                <h3>{web[0].type}</h3>
-                {generateLinks(web)}
-              </LinkSection>
-            )}
-            {/* End Web Section */}
-
-            {/* Tools Section */}
-            {friends.length > 0 && (
-              <LinkSection>
-                <h3>{friends[0].type}</h3>
-                {generateLinks(friends)}
-              </LinkSection>
-            )}
-            {/* End Tools Section */}
-
-            {/* Social Section */}
-            {social.length > 0 && (
-              <LinkSection>
-                <h3>{social[0].type}</h3>
-                {generateLinks(social)}
-              </LinkSection>
-            )}
-            {/* End Social Section */}
-
-            {/* Other Section */}
-            {others.length > 0 && (
-              <LinkSection>
-                <h3>{others[0].type}</h3>
-                {/* BioData.js > newProduct == true */}
-                {/* New Section will render once newProduct == true */}
-                {newProduct && (
-                  <NewSection>
-                    <a href={newProductUrl} target="_blank" rel="noreferrer">
+        <div className="links-wrap">
+          {topLinks.length > 0 && (
+            <section className="link-section" aria-label="Primary links">
+              <div className="icons-only">
+                {topLinks.map((item) => (
+                  <a
+                    href={item.url}
+                    key={item.title}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={item.title}
+                    className="social-link"
+                  >
+                    <span className="link-box link-box--social">
                       <Image
-                        src={"/newproduct.png"}
-                        alt="New Product"
-                        width={400}
-                        height={100}
-                        style={{ width: "100%", height: "auto" }}
-                        className="newproduct"
+                        width={24}
+                        height={24}
+                        src={item.icon}
+                        alt=""
+                        aria-hidden="true"
+                        className={`social-icon${item.noInvert ? " icon-no-invert" : ""}`}
                       />
-                    </a>
-                  </NewSection>
-                )}
-                {/* End Biodata.js, You can move this section anywhere */}
-                {generateLinks(others)}
-              </LinkSection>
-            )}
-            {/* End Other Section */}
-          </WebLinkWrap>
-          {/* End Weblinks */}
-        </TopPart>
-        <BottomPart>
-          <LinkFoot>
-            <h4>
-              {footerText} <a href={authorURL}>{author}</a>
-            </h4>
-          </LinkFoot>
-        </BottomPart>
-      </LinkContainer>
-    </LinkWrapper>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {SECTIONS.map((type) => {
+            const links = linksByType[type];
+            if (!links || links.length === 0) return null;
+
+            return (
+              <section className="link-section" key={type}>
+                <h2 className="section-heading">{type}</h2>
+                {links.map((item) => (
+                  <a
+                    href={item.url}
+                    key={item.title}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-card"
+                  >
+                    <span className="link-box">
+                      <span className="link-title">
+                        <Image
+                          width={20}
+                          height={20}
+                          src={item.icon}
+                          alt=""
+                          aria-hidden="true"
+                          className={`link-icon${item.noInvert ? " icon-no-invert" : ""}`}
+                        />
+                        {item.title}
+                      </span>
+                      <NewUp />
+                    </span>
+                  </a>
+                ))}
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      <footer className="page-footer">
+        <p>
+          {footerText} <a href={authorURL}>{author}</a>
+        </p>
+      </footer>
+    </div>
   );
-};
-
-export default Links;
-
-const LinkWrapper = styled(Container)``;
-const LinkContainer = styled.div`
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
-  padding: 24px;
-`;
-
-const LinkHeader = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 60px;
-  margin-bottom: 12px;
-  @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-    margin-top: 20px;
-  }
-`;
-
-const Avatar = styled.div`
-  height: 90px;
-  width: 90px;
-  position: relative;
-  margin-bottom: 12px;
-`;
-
-const AvatarWrap = styled.div`
-  height: 100%;
-  width: 100%;
-  filter: drop-shadow(0px 1px 2px var(--avatar-shadow));
-  img {
-    height: calc(100% - 6px);
-    width: calc(100% - 6px);
-  }
-  .avatar-border {
-    height: 100%;
-    width: 100%;
-    position: absolute;
-    background: ${({ theme }) => theme.bg.primary};
-  }
-  .avatar-fill {
-    height: calc(100% - 6px);
-    width: calc(100% - 6px);
-    position: absolute;
-    background: ${({ theme }) => theme.bg.primary};
-  }
-`;
-
-const Title = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  h1 {
-    font-size: 38px;
-    font-weight: 700;
-
-    letter-spacing: -2px;
-    background: linear-gradient(
-      90deg,
-      #4ab1f1 5.71%,
-      #566cec 33.77%,
-      #d749af 61.82%,
-      #ff7c51 91.21%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 32px;
-    }
-  }
-  h3 {
-    margin-top: 6px;
-    font-size: 18px;
-    font-weight: 400;
-    letter-spacing: -0.7px;
-    color: ${({ theme }) => theme.text.secondary};
-    opacity: 0.5;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 15px;
-      margin-top: 2px;
-    }
-  }
-
-  .name {
-    margin-top: 8px;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      width: 140px;
-    }
-  }
-  .handle {
-    height: 32px;
-    margin-top: 6px;
-    margin-bottom: 6px;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      height: 26px;
-    }
-  }
-`;
-
-const LinkBio = styled.div`
-  display: flex;
-  flex-direction: column;
-  h1 {
-    font-size: 22px;
-    line-height: 30px;
-    font-weight: 400;
-    letter-spacing: -0.6px;
-    padding: 0 20px;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 18px;
-      line-height: 26px;
-      padding: 0 8px;
-    }
-    vertical-align: middle;
-    span {
-      font-size: 12px;
-      vertical-align: bottom;
-      line-height: 30px;
-      color: ${({ theme }) => theme.text.secondary};
-      margin: 0 2px;
-      @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-        font-size: 10px;
-        line-height: 20px;
-      }
-    }
-  }
-  h4 {
-    font-size: 18px;
-    letter-spacing: -0.5px;
-    margin: 10px 0;
-    color: ${({ theme }) => theme.text.secondary};
-    font-weight: 400;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 15px;
-      padding: 0 20px;
-      line-height: 24px;
-    }
-    a {
-      font-weight: 700;
-      opacity: 0.7;
-      &:hover {
-        opacity: 1;
-      }
-    }
-  }
-`;
-
-const TopPart = styled.div``;
-
-const BottomPart = styled.div`
-  margin-bottom: 40px;
-`;
-const LinkFoot = styled.div`
-  h4 {
-    color: ${({ theme }) => theme.text.secondary};
-    line-height: 32px;
-    letter-spacing: -0.2px;
-    font-size: 16px;
-    font-weight: 400;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 12px;
-    }
-    span {
-      font-size: 10px;
-      vertical-align: bottom;
-      line-height: 32px;
-      margin: 0 2px;
-      opacity: 0.6;
-      @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-        font-size: 8px;
-      }
-    }
-  }
-`;
-
-const WebLinkWrap = styled.div`
-  @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-    padding: 0 12px;
-  }
-`;
-
-const LinkSection = styled.div`
-  padding: 12px 0;
-  display: flex;
-  margin: 0 auto;
-  max-width: 400px;
-  flex-direction: column;
-  &.social {
-    max-width: max-content;
-    padding: 0;
-    margin-bottom: 18px;
-  }
-  .iconsonly {
-    display: flex;
-    justify-content: center;
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      flex-wrap: wrap;
-    }
-  }
-  h3 {
-    font-size: 12px;
-    text-transform: capitalize;
-    margin-bottom: 4px;
-    color: ${({ theme }) => theme.text.secondary};
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      font-size: 11px;
-    }
-  }
-`;
-
-const LinkBox = styled.div`
-  padding: 18px 20px;
-  border-radius: 12px;
-  margin: 8px 18px;
-  border: 1px solid ${({ theme }) => theme.bg.secondary};
-  flex-direction: row;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  position: relative;
-  text-align: center;
-
-  &::before {
-    content: "";
-    border-radius: 12px;
-    display: block;
-    position: absolute;
-    z-index: -1;
-    inset: -2px;
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  &:hover {
-    transition: all 333ms ease 0s;
-    border-color: transparent;
-    &::before {
-      opacity: 1;
-      background: ${({ theme }) => theme.bg.hover};
-      transition: all 333ms ease 0s;
-      transform: scale(1);
-    }
-  }
-  .new-up {
-    transform: scale(0.8);
-    opacity: 0.7;
-  }
-
-  &.socialIcon {
-    padding: 16px;
-    border-radius: 50%;
-    border: none;
-    margin: 4px;
-    img {
-      height: 24px;
-    }
-
-    @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-      padding: 10px;
-      margin: 2px;
-      img {
-        height: 20px;
-      }
-    }
-  }
-  @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-    padding: 12px 16px;
-    font-size: 16px;
-  }
-`;
-const LinkTitle = styled.div`
-  display: flex;
-  font-size: 18px;
-  align-items: center;
-  @media screen and (max-width: ${({ theme }) => theme.deviceSize.tablet}) {
-    font-size: 14px;
-  }
-  img {
-    height: 20px;
-    margin-right: 10px;
-  }
-`;
-
-const NewSection = styled.div`
-  display: flex;
-  align-items: center;
-  padding: 16px 20px;
-  img {
-    width: 100%;
-    border: 1px solid ${({ theme }) => theme.bg.secondary};
-    border-radius: 12px;
-    cursor: pointer;
-    &:hover {
-      transform: scale(1.01);
-    }
-  }
-`;
+}
