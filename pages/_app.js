@@ -1,36 +1,25 @@
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+import { Inter } from "next/font/google";
 import Head from "next/head";
-import { ThemeProvider } from "styled-components";
+import { ThemeProvider } from "next-themes";
 import Layout from "../components/Layout";
-import GlobalStyle from "../styles/GlobalStyle";
-import { darkTheme, lightTheme } from "../styles/theme.config";
+import "../styles/globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
 
-function ThemedApp({ Component, pageProps }) {
-  const { resolvedTheme } = useTheme()
-  const theme = resolvedTheme === "dark" ? darkTheme : lightTheme;
-
+export default function MyApp({ Component, pageProps }) {
   return (
-    <ThemeProvider theme={theme}>
-      <GlobalStyle />
-      <Layout>
+    <ThemeProvider defaultTheme="system" attribute="class" enableSystem>
+      <Head>
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <Layout className={inter.className}>
         <Component {...pageProps} />
       </Layout>
     </ThemeProvider>
-  )
+  );
 }
-
-function MyApp({ Component, pageProps }) {
-  return (
-    <>
-      <NextThemesProvider defaultTheme="system" attribute="class" enableSystem>
-        <Head>
-          <meta content="width=device-width, initial-scale=1" name="viewport" />
-          <link rel="icon" href="/favicon.ico" />
-        </Head>
-        <ThemedApp Component={Component} pageProps={pageProps} />
-      </NextThemesProvider>
-    </>
-  )
-}
-export default MyApp
