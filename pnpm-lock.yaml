@@ -165,20 +165,19 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@astrojs/netlify':
         specifier: ^8.2.15
         version: 8.2.15(astro@7.5.2(@netlify/blobs@11.1.15(supports-color@7.2.0))(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(yaml@2.9.1))(bare-buffer@3.7.4)(esbuild@0.28.1)(supports-color@7.2.0)(unstorage@1.17.6(@netlify/blobs@11.1.15(supports-color@7.2.0)))(yaml@2.9.1)
       '@astrojs/vercel':
         specifier: ^12.0.2
         version: 12.0.2(astro@7.5.2(@netlify/blobs@11.1.15(supports-color@7.2.0))(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
-      astro:
-        specifier: ^7.5.2
-        version: 7.5.2(@netlify/blobs@11.1.15(supports-color@7.2.0))(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(yaml@2.9.1)
-    devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(supports-color@7.2.0))
+      astro:
+        specifier: ^7.5.2
+        version: 7.5.2(@netlify/blobs@11.1.15(supports-color@7.2.0))(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(yaml@2.9.1)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
