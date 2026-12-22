@@ -1,8 +1,10 @@
+import avatar from "../src/assets/avatar.png";
+
 const bioData = {
   name: "Jarema",
   username: "jarema.me",
   url: "https://jarema.me",
-  avatar: "/avatar.png",
+  avatar,
   description: "Undergraduate student, developer, and activist.",
   subdesc: "I'm passionate about building technology that makes a difference.",
   author: "jarema",

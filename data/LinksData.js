@@ -1,9 +1,12 @@
 // Last updated: 5 Aug, 2024
+import avatar from "../src/assets/avatar.png";
+
+/** @type {Array<{ title: string, url: string, type: string, icon: string | import("astro").ImageMetadata, noInvert?: boolean, on?: boolean }>} */
 const webLinks = [
   // All social profile
   {
     title: "Email",
-    url: "mailto:hi@jar.tf",
+    url: "mailto:hello@jarema.me",
     type: "top",
     icon: "/email.svg",
   },
@@ -14,10 +17,10 @@ const webLinks = [
     icon: "/signal.svg",
   },
   {
-    title: "Mastodon",
-    url: "/ms",
+    title: "Matrix",
+    url: "/mx",
     type: "top",
-    icon: "/mastodon.svg",
+    icon: "/matrix.svg",
   },
   // Links section
   {
@@ -33,85 +36,68 @@ const webLinks = [
     icon: "/blog.svg",
   },
   {
-    title: "Contact me",
-    url: "/c",
-    type: "web",
-    icon: "/moon.svg",
-  },
-  {
     title: "Book a meeting with me",
     url: "/mt",
     type: "web",
     icon: "/meeting.svg",
   },
-  // Friends' tools section
-  {
-    title: "My tools",
-    url: "/t",
-    type: "tools for friends",
-    icon: "/nextcloud.svg",
-  },
-  {
-    title: "Vaultwarden",
-    url: "/vw",
-    type: "tools for friends",
-    icon: "/showtime.svg",
-  },
-  {
-    title: "Docs",
-    url: "/docs",
-    type: "tools for friends",
-    icon: "/doc.png",
-  },
-  {
-    title: "Chris Titus Tech's tools",
-    url: "/win",
-    type: "tools for friends",
-    icon: "/windows.svg",
-  },
   // Social media section
+
+  {
+    title: "Contact me",
+    url: "/c",
+    type: "social",
+    icon: "/moon.svg",
+  },
+  {
+    title: "Discord",
+    url: "/ds",
+    type: "social",
+    icon: "/discord.svg",
+  },
+  {
+    title: "Mastodon",
+    url: "/ms",
+    type: "social",
+    icon: "/mastodon.svg",
+  },
+  // Code section
   {
     title: "Codeberg",
     url: "/cd",
-    type: "social",
-    icon: "/github.svg",
+    type: "code",
+    icon: "/codeberg.svg",
   },
   {
-    title: "Github",
+    title: "GitHub",
     url: "/gh",
-    type: "social",
+    type: "code",
     icon: "/github.svg",
   },
   {
     title: "GitLab",
     url: "/gl",
-    type: "social",
-    icon: "/github.svg",
+    type: "code",
+    icon: "/gitlab.svg",
   },
+  // Other section
   {
-    title: "Twitter",
-    url: "/twitter",
-    type: "social",
-    icon: "/twitter.svg",
-  },
-  {
-    title: "Telegram",
-    url: "/telegram",
-    type: "social",
-    icon: "/telegram.svg",
+    title: "IndieWeb",
+    url: "/iw",
+    type: "other",
+    icon: "/indieweb.svg",
   },
   {
     title: "Pronouns.page",
     url: "/pp",
-    type: "social",
+    type: "other",
     icon: "/pronounspage.svg",
   },
-  // Other section
   {
     title: "My website",
     url: "/w",
     type: "other",
-    icon: "/avatar.png",
+    icon: avatar,
     noInvert: true,
   },
 ];

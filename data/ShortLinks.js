@@ -36,6 +36,10 @@ const shortLinks = {
   "tools": "https://jarema.me/tools",
   "t": "https://jarema.me/tools",
 
+  // Public keys
+  "pgp": "https://jarema.me/keys/pgp",
+  "ssh": "https://jarema.me/keys/ssh",
+
   // Tools
   "vaultwarden": "https://vault.jarema.me/",
   "vw": "https://vault.jarema.me/",
