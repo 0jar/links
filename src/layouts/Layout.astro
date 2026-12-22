@@ -1,6 +1,4 @@
 ---
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/700.css";
 import "../styles/globals.css";
 import siteConfig from "../../data/SiteConfig.js";
 
@@ -30,6 +28,20 @@ const jsonLd = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="canonical" href={url} />
+    <link
+      rel="preload"
+      href="/fonts/Lexend-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Lexend-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
