@@ -18,15 +18,3 @@ updates:
       prefix-development: "build(deps-dev)"
     reviewers:
       - "jartf"
-
-  # GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: "ci(deps)"
-      prefix-development: "ci(deps-dev)"
-    reviewers:
-      - "jartf"
