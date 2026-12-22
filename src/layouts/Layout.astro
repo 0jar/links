@@ -1,0 +1,85 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/700.css";
+import "../styles/globals.css";
+import siteConfig from "../../data/SiteConfig.js";
+
+const { title = siteConfig.title } = Astro.props;
+const { description, keywords, locale, ogImage, siteName, twitter, url } =
+  siteConfig;
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url,
+  name: title,
+  description,
+  mainEntity: {
+    "@type": "Person",
+    name: siteName,
+    url,
+    image: ogImage.url,
+  },
+}).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={url} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:image" content={ogImage.url} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta property="og:site_name" content={siteName} />
+
+    <meta name="twitter:card" content={twitter.cardType} />
+    <meta name="twitter:site" content={twitter.site} />
+    <meta name="twitter:creator" content={twitter.handle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.url} />
+
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    <script is:inline src="/theme.js"></script>
+  </head>
+  <body>
+    <main class="layout-main">
+      <slot />
+      <button
+        type="button"
+        class="theme-toggle"
+        aria-label="Toggle theme"
+        aria-pressed="false"
+      >
+        <img
+          src="/sun.svg"
+          alt=""
+          aria-hidden="true"
+          width="18"
+          height="18"
+          class="theme-icon theme-icon--sun"
+        />
+        <img
+          src="/moon.svg"
+          alt=""
+          aria-hidden="true"
+          width="18"
+          height="18"
+          class="theme-icon theme-icon--moon"
+        />
+      </button>
+    </main>
+  </body>
+</html>
