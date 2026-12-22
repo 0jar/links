@@ -1,54 +1,50 @@
-import Head from 'next/head';
-import { ArticleJsonLd } from 'next-seo';
-import seoData from '../next-seo.config';
+import Head from "next/head";
+import siteConfig from "../data/SiteConfig";
 
-export default function Seo({ page }) {
-  const { title, coverImage } = page;
-  const description = seoData.openGraph.description;
-  const url = seoData.openGraph.url;
+export default function Seo({ title = siteConfig.title } = {}) {
+  const { description, keywords, locale, ogImage, siteName, twitter, url } =
+    siteConfig;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    name: title,
+    description,
+    mainEntity: {
+      "@type": "Person",
+      name: siteName,
+      url,
+      image: ogImage.url,
+    },
+  };
 
   return (
-    <>
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta name="keywords" content={seoData.openGraph.keywords} />
+    <Head>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="keywords" content={keywords} />
 
-        {/* Open Graph */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={url} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:locale" content="en_US" />
-        <meta property="og:image" content={seoData.openGraph.images[0].url} />
-        <meta property="og:image:width" content={String(seoData.openGraph.images[0].width)} />
-        <meta property="og:image:height" content={String(seoData.openGraph.images[0].height)} />
-        <meta property="og:site_name" content={seoData.openGraph.site_name} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:locale" content={locale} />
+      <meta property="og:image" content={ogImage.url} />
+      <meta property="og:image:width" content={String(ogImage.width)} />
+      <meta property="og:image:height" content={String(ogImage.height)} />
+      <meta property="og:site_name" content={siteName} />
 
-        {/* Twitter */}
-        <meta name="twitter:card" content={seoData.twitter.cardType} />
-        <meta name="twitter:site" content={seoData.twitter.site} />
-        <meta name="twitter:creator" content={seoData.twitter.handle} />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={coverImage ?? seoData.openGraph.images[0].url} />
+      <meta name="twitter:card" content={twitter.cardType} />
+      <meta name="twitter:site" content={twitter.site} />
+      <meta name="twitter:creator" content={twitter.handle} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage.url} />
 
-        <meta httpEquiv="x-ua-compatible" content="IE=edge; chrome=1" />
-      </Head>
-
-      <ArticleJsonLd
-        type="BlogPosting"
-        url={url}
-        headline={title}
-        description={description}
-        images={[seoData.openGraph.images[0].url]}
-        datePublished={new Date().toISOString()}
-        author={[{
-          "@type": "Person",
-          name: seoData.openGraph.site_name,
-          url: url,
-        }]}
-      />
-    </>
+      <script type="application/ld+json">
+        {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+      </script>
+    </Head>
   );
 }
