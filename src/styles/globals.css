@@ -56,6 +56,7 @@ html {
 }
 
 body {
+  font-family: "Inter", sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.5;
@@ -307,6 +308,23 @@ button:focus-visible {
 
 .page-footer a:hover {
   text-decoration: underline;
+}
+
+.not-found {
+  justify-content: center;
+  gap: 16px;
+}
+
+.not-found-link {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--bg-secondary);
+  font-weight: 700;
+}
+
+.not-found-link:hover {
+  background: var(--bg-tertiary);
 }
 
 .theme-toggle {
