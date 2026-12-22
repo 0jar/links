@@ -11,6 +11,7 @@
 # next.js
 /.next/
 /out/
+/csp-hashes.json
 
 # production
 /build
