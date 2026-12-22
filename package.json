@@ -1,29 +1,30 @@
 {
   "name": "jartf",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "Link in bio",
   "author": "jarema",
   "license": "MIT",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/csp-hashes.js && next build",
-    "start": "next start",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
-    "next": "^16.5.3",
-    "next-themes": "^0.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "overrides": {
-    "postcss": ">=8.5.10"
+    "@astrojs/netlify": "^8.2.15",
+    "@astrojs/vercel": "^12.0.2",
+    "@fontsource/inter": "^5.3.2",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.3",
-    "prettier": "^3.10.3"
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }

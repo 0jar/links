@@ -1,10 +1,23 @@
-import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import js from "@eslint/js";
+import globals from "globals";
+import eslintPluginAstro from "eslint-plugin-astro";
 
-const eslintConfig = [
-  ...nextCoreWebVitals,
+export default [
+  js.configs.recommended,
+  ...eslintPluginAstro.configs.recommended,
   {
-    ignores: [".next/**", "out/**", "build/**"],
+    files: ["public/**/*.js"],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ["*.config.mjs", "src/**/*.js", "scripts/**/*.js", "data/**/*.js"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    ignores: [".astro/**", "dist/**", ".vercel/**", ".netlify/**"],
   },
 ];
-
-export default eslintConfig;
