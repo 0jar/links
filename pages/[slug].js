@@ -5,13 +5,15 @@
 // 3. This file
 // 4. pages/index.js
 
-import shortLinks from '../data/ShortLinks';
+import shortLinks from "../data/ShortLinks";
 
 export async function getServerSideProps({ params }) {
   const { slug } = params;
-  const destination = shortLinks[slug];
+  const destination = Object.hasOwn(shortLinks, slug) ? shortLinks[slug] : null;
 
-  if (!destination) { return { notFound: true } }
+  if (!destination) {
+    return { notFound: true };
+  }
 
   return {
     redirect: {
@@ -21,4 +23,6 @@ export async function getServerSideProps({ params }) {
   };
 }
 
-export default function ShortLink() { return null }
+export default function ShortLink() {
+  return null;
+}
