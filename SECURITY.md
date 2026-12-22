@@ -8,15 +8,15 @@ In scope:
 
 - The domain: jar.tf
 - This repository, including:
-  - All code inside the `components/`, `data/`, `pages/`, `scripts/` and `styles/` folders
-  - Configuration files and middleware (`next.config.js`, `next-seo.config.js`, `proxy.js`)
+  - All code inside the src/, data/ and scripts/ folders
+  - Configuration files (astro.config.mjs, vercel.json, netlify.toml)
   - The permanent and temporary shortlink functionality
-- All files hosted publicly (the `public/` folder)
+- All files hosted publicly (the public/ folder)
 
 Out of scope:
 
 - Third-party services the site integrates with but doesn't control. Please report those issues directly to their maintainers, but you can still notify me *after reporting upstream* so I could try to mitigate it in the meantime.
-- Generic Next.js, React, or styled-components framework bugs with no site-specific exploit. Same as above, please report those upstream.
+- Generic Astro or adapter framework bugs with no site-specific exploit. Same as above, please report those upstream.
 - Issues that only affect outdated forks and not applicable to the latest codebase in the `main` branch.
 - Denial of service via brute-force traffic or rate-limit exhaustion against third-party APIs
 - Anything that requires physical access to my devices or social engineering against me personally
